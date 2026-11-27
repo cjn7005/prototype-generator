@@ -1,0 +1,40 @@
+{
+    "table_name": "addresses",
+    "singular": "address",
+    "object_name": "Address",
+    "display_name": "Addresses",
+    "pk": "address_id",
+    "columns": [
+        "address_id",
+        "customer_id",
+        "line1",
+        "city",
+        "country"
+    ],
+    "column_names": {
+        "address_id": "Address ID",
+        "customer_id": "Customer ID",
+        "line1": "Line1",
+        "city": "City",
+        "country": "Country"
+    },
+    "dependencies": [
+        "customer"
+    ],
+    "examples": [
+        {
+            "address_id": "1",
+            "customer_id": "1",
+            "line1": "123 Apple Lane",
+            "city": "Appleton",
+            "country": "Apple"
+        },
+        {
+            "address_id": "1",
+            "customer_id": "1",
+            "line1": "456 Seasame St",
+            "city": "Orangeville",
+            "country": "Orange"
+        }
+    ]
+}
