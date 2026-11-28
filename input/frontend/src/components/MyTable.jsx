@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { MyForm } from '../components/MyForm';
 
 
-export function MyTable({table_name, url, columns, column_names, pk}) {
+export function MyTable({ table_name, url, columns, column_names, pk }) {
   MyTable.propTypes = {
     table_name: PropTypes.string.isRequired,
     url: PropTypes.string.isRequired,
@@ -26,12 +26,12 @@ export function MyTable({table_name, url, columns, column_names, pk}) {
   async function getRequiredFields() {
     let response;
     try {
-      response = await fetch(url+"admin/required", { credentials: "include" });
+      response = await fetch(url + "admin/required", { credentials: "include" });
       let dat = await response.json()
       if (!response.ok) {
         console.error(`Response status: ${response.status}`);
       }
-      
+
       setRequiredFields(dat);
     } catch (error) {
       console.error(error);
@@ -41,9 +41,9 @@ export function MyTable({table_name, url, columns, column_names, pk}) {
       if (!ok) {
         let bdy = await response.json();
         let txt = bdy.error ? bdy.error : bdy;
-        let msg = ("Failed to get required fields for "+table_name[1] + 
-                    (response ? (" \u{2013} "+(txt)) : ""));
-        setLastResponse( { "text": msg, "ok": ok });
+        let msg = ("Failed to get required fields for " + table_name[1] +
+          (response ? (" \u{2013} " + (txt)) : ""));
+        setLastResponse({ "text": msg, "ok": ok });
       }
     }
   }
@@ -57,7 +57,7 @@ export function MyTable({table_name, url, columns, column_names, pk}) {
       if (!response.ok) {
         console.error(`Response status: ${response.status}`);
       }
-      
+
       setData(dat);
       setState("loaded");
     } catch (error) {
@@ -69,18 +69,18 @@ export function MyTable({table_name, url, columns, column_names, pk}) {
         let bdy = await response.json();
         let txt = bdy?.error ? bdy.error : bdy;
         console.log(txt);
-        let msg = ("Failed to get "+table_name[1] + 
-                    (response ? (" \u{2013} "+(txt)) : ""));
-        setLastResponse( { "text": msg, "ok": ok });
+        let msg = ("Failed to get " + table_name[1] +
+          (response ? (" \u{2013} " + (txt)) : ""));
+        setLastResponse({ "text": msg, "ok": ok });
       }
     }
-    getRequiredFields();
+    getRequiredFields().catch((e) => console.error(e));
   }
 
   async function postData(obj) {
     let response;
-    try {      
-      response = await fetch(url, { credentials: "include", method: "POST", body: JSON.stringify(obj), headers:{"Content-Type":"application/json"}});
+    try {
+      response = await fetch(url, { credentials: "include", method: "POST", body: JSON.stringify(obj), headers: { "Content-Type": "application/json" } });
       if (!response.ok) {
         console.error(`Response status: ${response.status}`);
       }
@@ -91,18 +91,18 @@ export function MyTable({table_name, url, columns, column_names, pk}) {
       let ok = response?.ok;
       let bdy = await response.json();
       let txt = bdy?.error ? bdy.error : bdy;
-      
+
       let msg;
       if (ok) {
-        msg = ("Successfully created "+table_name[0])
+        msg = ("Successfully created " + table_name[0])
       } else {
-        msg = "Failed to create "+table_name[0];
+        msg = "Failed to create " + table_name[0];
         if (txt) {
-          msg += " \u{2013} "+(txt);
+          msg += " \u{2013} " + (txt);
         }
       }
-      setLastResponse( { "text": msg, "ok": ok });
-      getData();
+      setLastResponse({ "text": msg, "ok": ok });
+      getData().catch((e) => console.error(e));
     }
   }
 
@@ -113,21 +113,21 @@ export function MyTable({table_name, url, columns, column_names, pk}) {
 
     let msg;
     if (ok) {
-      msg = (`Successfully ${isDelete ? "deleted" : "updated"} `+table_name[0]+" "+selectedObject[pk]);
+      msg = (`Successfully ${isDelete ? "deleted" : "updated"} ` + table_name[0] + " " + selectedObject[pk]);
     } else {
-      msg = `Failed to ${isDelete ? "delete" : "update"} `+table_name[0]+" "+selectedObject[pk];
+      msg = `Failed to ${isDelete ? "delete" : "update"} ` + table_name[0] + " " + selectedObject[pk];
       if (txt) {
-        msg += " \u{2013} "+(txt);
+        msg += " \u{2013} " + (txt);
       }
     }
-    setLastResponse( { "text": msg, "ok": ok });
+    setLastResponse({ "text": msg, "ok": ok });
   }
 
   async function putData(obj, objPK) {
     let response;
     try {
-      let putUrl = url+objPK+"?"+Object.entries(obj).map(
-        (kv,i,arr) => kv[0]+"="+kv[1] + (i < arr.length-1 ? "&" : ""));
+      let putUrl = url + objPK + "?" + Object.entries(obj).map(
+        (kv, i, arr) => kv[0] + "=" + kv[1] + (i < arr.length - 1 ? "&" : ""));
       response = await fetch(putUrl, { credentials: "include", method: "PUT" });
       if (!response.ok) {
         console.error(`Response status: ${response.status}`);
@@ -137,18 +137,18 @@ export function MyTable({table_name, url, columns, column_names, pk}) {
     }
     finally {
       if (response.status === 204) {
-        setLastResponse( {"text": "", "ok": true});
+        setLastResponse({ "text": "", "ok": true });
       } else {
-        setLastResponsePutDelete(response, false);
+        setLastResponsePutDelete(response, false).catch((e) => console.error(e));
       }
-      getData();
+      getData().catch((e) => console.error(e));
     }
   }
 
   async function deleteData(obj) {
     let response;
     try {
-      response = await fetch(url + obj[pk], { credentials: "include", method: "DELETE"});
+      response = await fetch(url + obj[pk], { credentials: "include", method: "DELETE" });
       if (!response.ok) {
         console.error(`Response status: ${response.status}`);
       }
@@ -156,54 +156,63 @@ export function MyTable({table_name, url, columns, column_names, pk}) {
       console.error(error);
     }
     finally {
-      setLastResponsePutDelete(response, true);
-      getData();
+      setLastResponsePutDelete(response, true).catch((e) => console.error(e));
+      getData().catch((e) => console.error(e));
     }
   }
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => {getData()}, []);
+  useEffect(() => { getData().catch((e) => console.error(e)) }, []);
 
   let modalHeader;
   if (posting) {
     modalHeader = "Create a new " + table_name[0];
   } else {
-   modalHeader = "Edit "+table_name[0]+" "+(selectedObject?selectedObject[pk]:"NULL");
+    modalHeader = "Edit " + table_name[0] + " " + (selectedObject ? selectedObject[pk] : "NULL");
   }
 
 
   if (state !== "loading") {
     return (<>
       {/* Error */}
-      {lastResponse && <Alert 
-        color={lastResponse.ok ? "success" : "danger"} 
+      {lastResponse && <Alert
+        color={lastResponse.ok ? "success" : "danger"}
         isOpen={lastResponse.text !== ""}
         toggle={() => setLastResponse(null)}
-        >
+      >
         {lastResponse.text}
       </Alert>}
 
       {/* Post / Put Modal */}
-      <MyForm 
-        isActive={(posting || selectedObject) && !deleting} 
-        onClosed={() => {setSelectedObject(null); setPosting(false);}} 
-        header={modalHeader} 
-        fields={columns} 
-        obj={selectedObject} 
+      <MyForm
+        isActive={(posting || selectedObject) && !deleting}
+        onClosed={() => { setSelectedObject(null); setPosting(false); }}
+        header={modalHeader}
+        fields={columns}
+        obj={selectedObject}
         field_names={column_names}
         pk={pk}
-        onSubmit={(obj, objPK) => {(posting ? postData(obj) : putData(obj, objPK)); setPosting(false); setDeleting(false); setSelectedObject(null);}}
+        onSubmit={(obj, objPK) => {
+          (posting ? postData(obj) : putData(obj, objPK)).catch((e) => console.error(e));
+          setPosting(false);
+          setDeleting(false);
+          setSelectedObject(null);
+        }}
         required={requiredFields}
-        />
+      />
 
       {/* Delete Modal */}
-      <Modal isOpen={deleting} onClosed={() => {setSelectedObject(null); setDeleting(false);}}>
-        <ModalHeader>Delete {table_name[0]} {(selectedObject?selectedObject[pk]:"NULL")}?</ModalHeader>
+      <Modal isOpen={deleting} onClosed={() => { setSelectedObject(null); setDeleting(false); }}>
+        <ModalHeader>Delete {table_name[0]} {(selectedObject ? selectedObject[pk] : "NULL")}?</ModalHeader>
         <ModalFooter>
-          <Button onClick={() => {setDeleting(false); setSelectedObject(null);}}>Cancel</Button>
-          <Button onClick={() => { deleteData(selectedObject);setDeleting(false); setSelectedObject(null);}}
+          <Button onClick={() => { setDeleting(false); setSelectedObject(null); }}>Cancel</Button>
+          <Button onClick={() => {
+            deleteData(selectedObject).catch((e) => console.error(e));
+            setDeleting(false);
+            setSelectedObject(null);
+          }}
             color="danger">Delete</Button>
-          </ModalFooter>
+        </ModalFooter>
       </Modal>
 
       {/* Table */}
@@ -211,19 +220,19 @@ export function MyTable({table_name, url, columns, column_names, pk}) {
         <thead>
           <tr>
             <th>{column_names[columns.indexOf(pk)]}</th>
-              {columns.map((k, i) => k === pk ? ("") : (
-                <td key={"td"+i}>{column_names[i]}</td>))
-              }
-              <td><Button color="success" onClick={() => setPosting(true)}>Create {table_name[0]}</Button></td>
+            {columns.map((k, i) => k === pk ? ("") : (
+              <td key={"td" + i}>{column_names[i]}</td>))
+            }
+            <td><Button color="success" onClick={() => setPosting(true)}>Create {table_name[0]}</Button></td>
           </tr>
         </thead>
         <tbody>
           {data.map((obj) => (
-            <tr key={"td"+obj[pk]} onClick={() => setSelectedObject(obj)}>
+            <tr key={"td" + obj[pk]} onClick={() => setSelectedObject(obj)}>
               <th>{obj[pk]}</th>
-              {columns.map((k, i) => k === pk ? ("") : (<td key={"td"+i}>{obj[k]}</td>))}
+              {columns.map((k, i) => k === pk ? ("") : (<td key={"td" + i}>{obj[k]}</td>))}
               <td>
-                <Button onClick={() => {setDeleting(true); setSelectedObject(obj);}} 
+                <Button onClick={() => { setDeleting(true); setSelectedObject(obj); }}
                   color="danger">Delete</Button>
               </td>
             </tr>))}
