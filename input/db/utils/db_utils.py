@@ -7,11 +7,11 @@ import yaml
 psycopg2.extras.register_uuid()
 
 
-def setup_database_schema(schema_path=""):
-    exec_sql_file("schema/reset_database.sql")
+def setup_database_schema(schema_path="schema/"):
+    exec_sql_file(f"{schema_path}reset_database.sql")
 
     # BEGIN PROTOGEN_ALL
-    exec_sql_file("schema/public/___table_name___.sql")
+    exec_sql_file(f"{schema_path}___table_name___.sql")
     # END PROTOGEN_ALL
 
 

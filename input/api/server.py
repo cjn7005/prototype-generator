@@ -31,7 +31,7 @@ def postgres_error(e):
     # Chopping up psycopg2 errors to be less verbose for the frontend
     if t := re.search(r"DETAIL:\s*(?P<detail>.+)", str(e), re.MULTILINE):
         txt = t.group("detail")
-    elif t := re.search(r"(?P<detail>.+)\s*LINE\s*[0-9]+:", str(e), re.MULTILINE):
+    elif t := re.search(r"(?P<detail>.+)\s*LINE\s*\d+:", str(e), re.MULTILINE):
         txt = t.group("detail")
     elif t := re.search(r"FATAL:\s*(?P<detail>.+)", str(e), re.MULTILINE):
         txt = t.group("detail")

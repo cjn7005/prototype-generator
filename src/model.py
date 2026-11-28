@@ -80,7 +80,7 @@ class Model:
                 return self._make_dependencies()
 
     def _make_dependencies(self) -> str:
-        return ", ".join(map(lambda dependency: f"one_{dependency}", self.dependencies))
+        return ", ".join(f"one_{dependency}" for dependency in self.dependencies)
     
     def __str__(self) -> str:
         return json.dumps(self.__dict__)

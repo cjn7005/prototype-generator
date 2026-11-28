@@ -33,11 +33,13 @@ def parse_file(
 
                 if typ == "BEGIN" and command == "ALL":
                     if in_main_loop:
-                        raise ParseException("Duplicate main loop", filepath, line_number)
+                        raise ParseException(
+                            "Duplicate main loop", filepath, line_number)
                     in_main_loop = True
 
                 else:
-                    raise ParseException("Unexpected command outside of main loop", filepath, line_number)
+                    raise ParseException(
+                        "Unexpected command outside of main loop", filepath, line_number)
 
             # Check for end of custom command
             elif (
@@ -100,14 +102,14 @@ def parse_each_model(
                     and (command == "EXAMPLE")
                     and (example_number := mtch.group("example_number"))
                 ):
-                    for example_line in model.get_example(
+                    item.extend(model.get_example(
                         example_number, mtch.group("indent")
-                    ):
-                        item.append(example_line)
+                    ))
                     item.append("\n")
 
                 else:
-                    raise ParseException(f"Unexpected command {typ} {command}", filepath, start_line_number + i)
+                    raise ParseException(
+                        f"Unexpected command {typ} {command}", filepath, start_line_number + i)
 
             elif in_col_loop:
                 column_lines.append(table_line)
@@ -127,14 +129,15 @@ def make_asts_from_sql_directory(sql_directory: str = "input/schema/", config: s
         files.extend(
             filter(
                 lambda x: re.match(r".+\.sql$", x),
-                map(lambda x: dirpath + "/" + x, filenames),
-            )
+                [dirpath + "/" + f for f in filenames]
+            ),
         )
 
     # Sort by user-defined ordering to properly configure dependencies
     with open(config, "r") as cfg:
         order: list = dict(json.load(cfg)).get("order", [])
-    files = sorted(files, key=lambda x: order.index(re.sub(r"^.+/([^/]+)\.sql$", r"\1", x)))
+    files = sorted(files, key=lambda x: order.index(
+        re.sub(r"^.+/([^/]+)\.sql$", r"\1", x)))
 
     for f in files:
         with open(f) as file:
@@ -152,18 +155,19 @@ def make_models(
         if not isinstance(ast, sqlglot.exp.Create):
             continue
 
-        table_name = ast.find(sqlglot.exp.Table).find(sqlglot.exp.Identifier).this
+        table_name = ast.find(sqlglot.exp.Table).find(
+            sqlglot.exp.Identifier).this
         singular = make_singular(table_name)
         object_name = make_object_name(table_name)
         display_name = make_display_name(table_name)
         # Does not support composite pks yet
         pk = (
-            list(
+            next(
                 filter(
                     lambda x: x.find(sqlglot.exp.PrimaryKeyColumnConstraint),
                     ast.find_all(sqlglot.exp.ColumnDef),
                 )
-            )[0]
+            )
             .find(sqlglot.exp.Identifier)
             .this
         )
@@ -171,12 +175,8 @@ def make_models(
             raise Exception(
                 "No primary key found. Primary keys must be declared as a column contraint."
             )
-        columns = list(
-            map(
-                lambda x: x.find(sqlglot.exp.Identifier).this,
-                ast.find_all(sqlglot.exp.ColumnDef),
-            )
-        )
+        columns = [col.find(sqlglot.exp.Identifier).this for col in ast.find_all(
+            sqlglot.exp.ColumnDef)]
         column_names = {}
         for col in columns:
             column_names[col] = make_display_name(col)
@@ -216,9 +216,10 @@ def get_dependencies(ast: sqlglot.exp.Create) -> list[str]:
 
 
 def get_py_type(col: str, ast: sqlglot.exp.Create) -> str:
-    column_def = list(
-        filter(lambda x: x.this.this == col, ast.find_all(sqlglot.exp.ColumnDef))
-    )[0]
+    column_def = next(
+        filter(lambda x: x.this.this == col,
+               ast.find_all(sqlglot.exp.ColumnDef))
+    )
     tpe = column_def.kind.this.value
     match (tpe):
         case sqlglot.exp.DataType.Type.ARRAY.value:
@@ -485,9 +486,9 @@ def get_py_type(col: str, ast: sqlglot.exp.Create) -> str:
 
 def make_singular(s: str) -> str:
     result = s
-    result = re.sub(r"(.+)ies$", r"\1y", result)
-    result = re.sub(r"(.+?)e?s$", r"\1", result)
-    result = re.sub(r"(.+)i$", r"\1us", result)
+    result = re.sub(r"^(.+)ies$", r"\1y", result)
+    result = re.sub(r"^(.+?)e?s$", r"\1", result)
+    result = re.sub(r"^(.+)i$", r"\1us", result)
 
     return result
 
