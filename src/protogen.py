@@ -129,7 +129,7 @@ def make_asts_from_sql_directory(sql_directory: str = "input/schema/", config: s
         files.extend(
             filter(
                 lambda x: re.match(r".+\.sql$", x),
-                [dirpath + "/" + f for f in filenames]
+                [os.path.join(dirpath, f) for f in filenames]
             ),
         )
 
@@ -137,7 +137,7 @@ def make_asts_from_sql_directory(sql_directory: str = "input/schema/", config: s
     with open(config, "r") as cfg:
         order: list = dict(json.load(cfg)).get("order", [])
     files = sorted(files, key=lambda x: order.index(
-        re.sub(r"^.+/([^/]+)\.sql$", r"\1", x)))
+        re.sub(r"^.+(?:/|\\)([^/\\]+)\.sql$", r"\1", x)))
 
     for f in files:
         with open(f) as file:

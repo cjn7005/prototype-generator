@@ -15,11 +15,11 @@ if __name__ == "__main__":
         if "__pycache__" in (dirpath): continue
         for file in filenames:
             make_new_file = "template" in file
-            new_files = parse_file(dirpath + "/" + file, models, make_new_file)
+            new_files = parse_file(os.path.join(dirpath, file), models, make_new_file)
             for (new_file_content, model) in zip(new_files, models):
-                new_file_path = re.sub(r"^input", "output", dirpath) + "/" + file
+                new_file_path = os.path.join(re.sub(r"^input", "output", dirpath), file)
                 new_file_path = new_file_path.replace("template", model.table_name)
-                os.makedirs(new_file_path.rsplit("/", 1)[0], exist_ok=True)
+                os.makedirs(os.path.dirname(new_file_path), exist_ok=True)
                 with open(new_file_path, "w") as f:
                     f.writelines(new_file_content)
 
