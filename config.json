@@ -1,12 +1,6 @@
 {
     "order": [
-        "customers",
-        "addresses",
-        "categories",
         "greetings",
-        "products",
-        "orders",
-        "order_items",
         "sessions"
     ],
     "examples": {
