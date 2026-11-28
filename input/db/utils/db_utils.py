@@ -15,7 +15,7 @@ def setup_database_schema(schema_path=""):
     # END PROTOGEN_ALL
 
 
-def connect_to_db(config_file_path: str = '../../config/db.yml'):
+def connect_to_db(config_file_path: str = '../config/db.yaml'):
     yml_path = os.path.join(os.path.dirname(__file__), config_file_path)
 
     with open(yml_path, 'r') as file:
@@ -82,7 +82,7 @@ def initialize_db():
     conn = connect_to_db()
     cur = conn.cursor()
 
-    for path in os.listdir("database/schema/"):
+    for path in os.listdir("schema/"):
         if ".sql" not in path:
             continue
         full_path = os.path.join(os.path.dirname(

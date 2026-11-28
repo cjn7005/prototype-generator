@@ -18,7 +18,7 @@ export function ___object_name___() {
         pk={"___pk___"}
     />
 }
-// #END PROTOGEN_ALL
+// END PROTOGEN_ALL
 
 export const tables = [
     // BEGIN PROTOGEN_ALL

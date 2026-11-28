@@ -10,3 +10,4 @@ class PlaceholderKeys(StrEnum):
     COLUMN = "___col___"
     COLUMN_NAME = "___col_name___"
     DEPENDENCIES = "___dependencies___"
+    COLUMN_TYPE = "___col_py_type___"

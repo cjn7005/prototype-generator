@@ -1,0 +1,34 @@
+{
+    "order": [
+        "customers",
+        "addresses",
+        "categories",
+        "greetings",
+        "products",
+        "orders",
+        "order_items",
+        "sessions"
+    ],
+    "examples": {
+        "greetings": [
+            {
+                "id": 1,
+                "greeting": "Hello world!"
+            },
+            {
+                "id": 2,
+                "greeting": "Howdy world!"
+            }
+        ],
+        "sessions": [
+            {
+                "id": 1,
+                "session_id": "6e5fa53c-29e2-4251-94fb-864ad4856759"
+            },
+            {
+                "id": 2,
+                "session_id": "a7ef38a0-4e8e-46c5-ba73-576f9493292d"
+            }
+        ]
+    }
+}

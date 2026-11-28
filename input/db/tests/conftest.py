@@ -22,7 +22,7 @@ def reset_database():
 
 # BEGIN PROTOGEN_ALL
 
-from db.src.___table_name___ import create____table_name___
+from db.src.___table_name____db import create____table_name___
 @pytest.fixture(scope="function")
 def one____singular___(___dependencies___):
     new____singular___ = {

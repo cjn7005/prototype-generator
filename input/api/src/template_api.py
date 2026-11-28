@@ -3,7 +3,7 @@ import datetime
 from typing import Any
 
 from flask import Blueprint, abort, jsonify, request
-from database.src import ___table_name___ as db
+from db.src import ___table_name____db as db
 
 ___table_name____bp = Blueprint(
     "___table_name___", __name__, url_prefix="/___table_name___")

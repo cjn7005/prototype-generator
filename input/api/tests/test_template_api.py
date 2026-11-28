@@ -5,7 +5,7 @@ from typing import Any
 from api.utils.test_utils import *
 
 
-BASE = "http://localhost:5000/___table_name___/"
+BASE = "http://127.0.0.1:5000/___table_name___/"
 
 # region Test Get Methods
 
@@ -43,7 +43,7 @@ def test_put____table_name___(one____singular___):
     }
 
     result = put_rest_call(BASE+str(one____singular___.___pk___),
-                           params=updated____singular___.__dict__)
+                           params=updated____singular___)
 
     assert result.get("___pk___"), "Failed to put ___singular___"
 

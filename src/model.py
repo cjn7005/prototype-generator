@@ -1,6 +1,6 @@
 import re
 import json
-from constants import PlaceholderKeys
+from src.constants import PlaceholderKeys
 
 
 class Model:
@@ -11,6 +11,7 @@ class Model:
     pk: str
     columns: list[str]
     column_names: dict[str, str]
+    column_types: dict[str, str]
     dependencies: list[str]
     examples: list[dict]
 
@@ -23,6 +24,7 @@ class Model:
         pk: str,
         columns: list[str],
         column_names: dict[str, str],
+        column_types: dict[str, str],
         dependencies: list[str],
         examples: list[dict]
     ):
@@ -33,6 +35,7 @@ class Model:
         self.pk = pk
         self.columns = columns
         self.column_names = column_names
+        self.column_types = column_types
         self.dependencies = dependencies
         self.examples = examples
 
@@ -42,15 +45,20 @@ class Model:
             for line in col_lines:
                 newline = re.sub(PlaceholderKeys.COLUMN, col, line)
                 newline = re.sub(PlaceholderKeys.COLUMN_NAME,
-                                 self.column_names[col], line)
+                                 self.column_names[col], newline)
+                newline = re.sub(PlaceholderKeys.COLUMN_TYPE, self.column_types[col], newline)
                 result.append(newline)
         return result
 
     def get_example(self, example_number: int, indent: str) -> list[str]:
-        return indent + json.dumps(self.examples[example_number], indent=indent).strip("{}\n\s")
+        try:
+            return indent + json.dumps(self.examples[int(example_number) - 1], indent=indent).strip("{}\n ")
+        except:
+            return indent + "# TODO - Add an example"
 
     def parse_line(self, line: str) -> str:
         for placeholder in PlaceholderKeys:
+            placeholder = placeholder.value
             if (placeholder in line):
                 value = self._get_value(placeholder)
                 line = re.sub(placeholder, value, line)
@@ -72,4 +80,10 @@ class Model:
                 return self._make_dependencies()
 
     def _make_dependencies(self) -> str:
-        return ", ".join(map(self.dependencies, lambda dependency: f"one_{dependency}"))
+        return ", ".join(map(lambda dependency: f"one_{dependency}", self.dependencies))
+    
+    def __str__(self) -> str:
+        return json.dumps(self.__dict__)
+    
+    def __repr__(self) -> str:
+        return f"Model({self.__str__()})"

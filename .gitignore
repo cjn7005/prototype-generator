@@ -1,19 +1,18 @@
+/output/
 /venv/
 db.yaml
-db.yml
+db.yaml
 __pycache__
 *.pyc
 .DS_Store
 .vscode
 .pytest_cache
 .coverage
-db.yml
+db.yaml
 run.sh
 
-database/*
-api/*
 !.ignoreme
-!git_db.yml
+!git_db.yaml
 !db_utils.py
 !test_utils.py
 

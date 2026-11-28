@@ -11,7 +11,7 @@ app = Flask(__name__)
 CORS(app, supports_credentials=True)
 
 # BEGIN PROTOGEN_ALL
-from api.src.___table_name___ import ___table_name____bp
+from api.src.___table_name____api import ___table_name____bp
 app.register_blueprint(___table_name____bp)
 # END PROTOGEN_ALL
 

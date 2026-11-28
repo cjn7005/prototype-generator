@@ -4,7 +4,7 @@ from typing import Any
 
 from db.utils.db_utils import *
 from db.src.models import ___object_name___
-import db.src.___table_name___ as db
+import db.src.___table_name____db as db
 
 
 # region Test Get Methods
@@ -44,7 +44,7 @@ def test_update____table_name___(one____singular___):
         # INSERT PROTOGEN_EXAMPLE 2
     }
     expected = db.update____table_name___(
-        one____singular___.___pk___, updated____singular___.__dict__)
+        one____singular___.___pk___, updated____singular___)
 
     result = ___object_name___(exec_get_one("SELECT * FROM ___table_name___"))
 
