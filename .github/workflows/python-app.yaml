@@ -43,13 +43,13 @@ jobs:
           python -m pip install --upgrade pip
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
 
+      - name: Configure Credentials
+        run: |
+          cp git_db.yaml db.yaml
+
       - name: Run ProtoGen
         run: |
           python -m main
-
-      - name: Configure Credentials
-        run: |
-          cp git_db.yaml output/db/config/db.yaml
 
       - name: Wait for Postgres
         run: |
