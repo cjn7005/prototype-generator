@@ -17,7 +17,7 @@ This tool requires Python 3.13, PostgreSQL, Node.js, React.js, and Reactstrap. T
 pip install -r requirements.txt
 ```
 
-To install the necessary react packages, navigate to `input/frontend/` and install the packages (you can also defer this step for when `output/frontend` is generated):
+To install the necessary react packages for the generated frontend, navigate to `output/frontend/` and install the packages:
 
 ```zsh
 cd frontend
