@@ -6,18 +6,16 @@ import yaml
 
 psycopg2.extras.register_uuid()
 
-def setup_database_schema():
-    exec_sql_file("schema/reset_database.sql")
 
-    exec_sql_file("schema/public/users.sql")
-    exec_sql_file("schema/public/balance_events.sql")
-    exec_sql_file("schema/public/budget_goals.sql")
-    exec_sql_file("schema/public/expense_category.sql")
-    exec_sql_file("schema/public/income_sources.sql")
+def setup_database_schema(schema_path="schema/"):
+    exec_sql_file(f"{schema_path}reset_database.sql")
 
-# Attribution: Taken from past RIT classes and slightly modified
+    # BEGIN PROTOGEN_ALL
+    exec_sql_file(f"{schema_path}___table_name___.sql")
+    # END PROTOGEN_ALL
 
-def connect_to_db(config_file_path: str = '../config/db.yml'):
+
+def connect_to_db(config_file_path: str = '../config/db.yaml'):
     yml_path = os.path.join(os.path.dirname(__file__), config_file_path)
 
     with open(yml_path, 'r') as file:
@@ -33,7 +31,7 @@ def connect_to_db(config_file_path: str = '../config/db.yml'):
 
 
 def exec_sql_file(path):
-    full_path = os.path.join(os.path.dirname(__file__), f'../{path}')
+    full_path = os.path.join(os.path.dirname(__file__), f'../../{path}')
     conn = connect_to_db()
     cur = conn.cursor()
     with open(full_path, 'r') as file:
@@ -84,9 +82,11 @@ def initialize_db():
     conn = connect_to_db()
     cur = conn.cursor()
 
-    for path in os.listdir("database/schema/"):
-        if ".sql" not in path: continue
-        full_path = os.path.join(os.path.dirname(__file__), f'../schema/{path}')
+    for path in os.listdir("schema/"):
+        if ".sql" not in path:
+            continue
+        full_path = os.path.join(os.path.dirname(
+            __file__), f'../../schema/{path}')
         with open(full_path, 'r') as file:
             cur.execute(file.read())
     conn.commit()

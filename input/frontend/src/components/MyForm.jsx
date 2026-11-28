@@ -52,7 +52,7 @@ export function MyForm({isActive, onClosed, header, fields, obj, field_names, pk
     <ModalHeader>
       {header}
     </ModalHeader>
-    <Form onSubmit={(e) => {e.preventDefault(); handleSubmit();}}>
+    <Form onSubmit={(e) => {e.preventDefault(); handleSubmit().catch((e) => console.error(e));}}>
       <ModalBody>
         {fields.map((k,i) => (
           <FormGroup key={"formGroup"+i}>
